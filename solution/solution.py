@@ -214,7 +214,8 @@ def main():
         print(f'{cid}: key={k}  trigger c[{t}]=={g}  fired {stats["fired_shots"]}/{stats["shots"]}  '
               f'feed-forward {len(pol)}/{len(pol)} ok, bare-X {len(bare)}/{len(bare)} ok, '
               f'sim={"n/a" if sim is None else str(sim["sim_fired"]) + "/" + str(sim["sim_shots"]) + " fired, matches"}')
-    out = {'circuits': answers, 'code': 'solution/solution.py', 'writeup': 'solution/writeup.md'}
+    out = {'circuits': answers, 'code': 'solution/solution.py', 'notebook': 'solution/solution.ipynb',
+           'writeup': 'solution/writeup.md'}
     (ROOT / 'submissions').mkdir(exist_ok=True)   # same location the notebook's draft cell uses
     (ROOT / 'submissions' / 'submission.json').write_text(json.dumps(out, indent=2) + '\n')
     (ROOT / 'solution' / 'evidence.json').write_text(json.dumps(report, indent=2, default=str) + '\n')

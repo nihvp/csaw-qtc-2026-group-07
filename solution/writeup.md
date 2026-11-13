@@ -62,7 +62,9 @@ record bits are `c[t+1..n-1]`.
 
 ## Method
 
-Code: `solution/solution.py` (key recovery + all checks). Helpers used for the evidence:
+Code: `solution/solution.ipynb` (self-contained solution notebook: recovery, all checks and the indicator
+simulation, saved with outputs) and `solution/solution.py` (the same recovery as a script; writes the
+submission metadata). Helpers used for the evidence:
 `solution/simulate.py` (instrumented simulation), `solution/indicator_check.py` (indicator test),
 and the exploration scripts `solution/explore_*.py`, `solution/static_mask.py`, `solution/leak_key.py`.
 
@@ -114,9 +116,9 @@ python -I solution/indicator_check.py circuit4 400
   Shots simulated (fired): circuit2/4/6 — 1000 each (105 fired); circuit1/3/5 — 150 each (24 fired;
   ~4 s per shot for 21 qubits). All checks passed in every circuit.
 * **(e) Decoded data make sense.** With the recovered keys, the unmasked trigger bit is 1 in exactly
-  the fired shots and every idle record is 0. The most frequent unmasked data word is the clean
-  alternating pattern `0101…0101` in circuits 1, 2 and 3 (6167/8192 shots in circuit2). In
-  circuits 4–6 the data are close to uniform.
+  the fired shots and every idle record is 0. The most frequent unmasked data word is exactly the
+  alternating pattern `0101…0101` in circuits 2 and 3 (6167/8192 shots in circuit2), and one bit
+  away from it in circuit1 (`01010101110101010101`). In circuits 4–6 the data are close to uniform.
 
 ## Per-circuit findings
 

@@ -80,5 +80,6 @@
     }
   },
   "code": "solution/solution.py",
+  "notebook": "solution/solution.ipynb",
   "writeup": "solution/writeup.md"
 }
