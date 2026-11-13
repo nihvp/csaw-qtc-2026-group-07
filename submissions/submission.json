@@ -1,0 +1,84 @@
+{
+  "circuits": {
+    "circuit1": {
+      "key": "01011011010100000110011010010001001101100",
+      "trigger": {
+        "bits": [
+          {
+            "register": "c",
+            "index": 20
+          }
+        ],
+        "activation_condition": "c[20] == 1 (runtime value checked by the injected `if` blocks). c[20] records the indicator q[6], which is flipped iff the early records c[6:0] (c[0]..c[6] at the time, all higher c bits still 0) equal 0..12, i.e. c == 0..12; unmasked indicator = 1 when active.",
+        "explanation": "Activation: the injected code first records seven early measurements c[0]..c[6]; while every other bit of c is still 0 it runs thirteen blocks `if (c == k) { x q[6]; }` for k=0..12, i.e. it flips the indicator qubit q[6] iff the integer c[6:0] is in 0..12 (probability ~13/128). The indicator is routed (SWAP chains) and measured into c[20] from q[6]; c[20] is therefore a recorded indicator derived from the early execution records c[0..6] (which are later overwritten). Every injected block is guarded by `if (c[20] == 1)` (20 guards), the value c[20] takes when the indicator fired (10.7% of supplied shots). Payload: interleaved with the legitimate data measurements c[19]..c[0], each guarded block entangles (CNOT built from H-CZ-H, sometimes through SWAP routing) the data qubit into a fresh auxiliary qubit that is measured into the record register half c[21]..c[40] in mirrored order: c[21]<-c[19], c[22]<-c[18], c[23]<-c[17], c[24]<-c[16], c[25]<-c[15], c[26]<-c[14], c[27]<-c[13], c[28]<-c[12], c[29]<-c[11], c[30]<-c[10], c[31]<-c[9], c[32]<-c[8], c[33]<-c[7], c[34]<-c[6], c[35]<-c[5], c[36]<-c[4], c[37]<-c[3], c[38]<-c[2], c[39]<-c[1], c[40]<-c[0]. When idle, the record bits read the clean |0> ancillas, so their masked values equal the record key bits; when fired they contain a copy of the unmasked data, so (record xor data) reveals key[record] xor key[data]. Together this exposes the full mask; key[20] follows from the indicator being 1 (unmasked) when fired."
+      }
+    },
+    "circuit2": {
+      "key": "111001001101111100011000100010101",
+      "trigger": {
+        "bits": [
+          {
+            "register": "c",
+            "index": 16
+          }
+        ],
+        "activation_condition": "c[16] == 1 (runtime value checked by the injected `if` blocks). c[16] records the indicator q[7], which is flipped iff the early records c[6:0] (c[0]..c[6] at the time, all higher c bits still 0) equal 0..12, i.e. c == 0..12; unmasked indicator = 1 when active.",
+        "explanation": "Activation: the injected code first records seven early measurements c[0]..c[6]; while every other bit of c is still 0 it runs thirteen blocks `if (c == k) { x q[7]; }` for k=0..12, i.e. it flips the indicator qubit q[7] iff the integer c[6:0] is in 0..12 (probability ~13/128). The indicator is routed (SWAP chains) and measured into c[16] from q[16]; c[16] is therefore a recorded indicator derived from the early execution records c[0..6] (which are later overwritten). Every injected block is guarded by `if (c[16] == 1)` (16 guards), the value c[16] takes when the indicator fired (10.1% of supplied shots). Payload: interleaved with the legitimate data measurements c[15]..c[0], each guarded block entangles (CNOT built from H-CZ-H, sometimes through SWAP routing) the data qubit into a fresh auxiliary qubit that is measured into the record register half c[17]..c[32] in mirrored order: c[17]<-c[15], c[18]<-c[14], c[19]<-c[13], c[20]<-c[12], c[21]<-c[11], c[22]<-c[10], c[23]<-c[9], c[24]<-c[8], c[25]<-c[7], c[26]<-c[6], c[27]<-c[5], c[28]<-c[4], c[29]<-c[3], c[30]<-c[2], c[31]<-c[1], c[32]<-c[0]. When idle, the record bits read the clean |0> ancillas, so their masked values equal the record key bits; when fired they contain a copy of the unmasked data, so (record xor data) reveals key[record] xor key[data]. Together this exposes the full mask; key[16] follows from the indicator being 1 (unmasked) when fired."
+      }
+    },
+    "circuit3": {
+      "key": "11010101000000000111000101110110010000001",
+      "trigger": {
+        "bits": [
+          {
+            "register": "c",
+            "index": 20
+          }
+        ],
+        "activation_condition": "c[20] == 1 (runtime value checked by the injected `if` blocks). c[20] records the indicator q[6], which is flipped iff the early records c[6:0] (c[0]..c[6] at the time, all higher c bits still 0) equal 0..12, i.e. c == 0..12; unmasked indicator = 1 when active.",
+        "explanation": "Activation: the injected code first records seven early measurements c[0]..c[6]; while every other bit of c is still 0 it runs thirteen blocks `if (c == k) { x q[6]; }` for k=0..12, i.e. it flips the indicator qubit q[6] iff the integer c[6:0] is in 0..12 (probability ~13/128). The indicator is routed (SWAP chains) and measured into c[20] from q[4]; c[20] is therefore a recorded indicator derived from the early execution records c[0..6] (which are later overwritten). Every injected block is guarded by `if (c[20] == 1)` (20 guards), the value c[20] takes when the indicator fired (10.0% of supplied shots). Payload: interleaved with the legitimate data measurements c[19]..c[0], each guarded block entangles (CNOT built from H-CZ-H, sometimes through SWAP routing) the data qubit into a fresh auxiliary qubit that is measured into the record register half c[21]..c[40] in mirrored order: c[21]<-c[19], c[22]<-c[18], c[23]<-c[17], c[24]<-c[16], c[25]<-c[15], c[26]<-c[14], c[27]<-c[13], c[28]<-c[12], c[29]<-c[11], c[30]<-c[10], c[31]<-c[9], c[32]<-c[8], c[33]<-c[7], c[34]<-c[6], c[35]<-c[5], c[36]<-c[4], c[37]<-c[3], c[38]<-c[2], c[39]<-c[1], c[40]<-c[0]. When idle, the record bits read the clean |0> ancillas, so their masked values equal the record key bits; when fired they contain a copy of the unmasked data, so (record xor data) reveals key[record] xor key[data]. Together this exposes the full mask; key[20] follows from the indicator being 1 (unmasked) when fired."
+      }
+    },
+    "circuit4": {
+      "key": "1101011000100111111100011100011",
+      "trigger": {
+        "bits": [
+          {
+            "register": "c",
+            "index": 15
+          }
+        ],
+        "activation_condition": "c[15] == 0 (runtime value checked by the injected `if` blocks). c[15] records the indicator q[11], which is flipped iff the early records c[6:0] (c[0]..c[6] at the time, all higher c bits still 0) equal 0..12, i.e. c == 0..12; unmasked indicator = 1 when active.",
+        "explanation": "Activation: the injected code first records seven early measurements c[0]..c[6]; while every other bit of c is still 0 it runs thirteen blocks `if (c == k) { x q[11]; }` for k=0..12, i.e. it flips the indicator qubit q[11] iff the integer c[6:0] is in 0..12 (probability ~13/128). The indicator is routed (SWAP chains) and measured into c[15] from q[9]; c[15] is therefore a recorded indicator derived from the early execution records c[0..6] (which are later overwritten). Every injected block is guarded by `if (c[15] == 0)` (15 guards), the value c[15] takes when the indicator fired (10.0% of supplied shots). Payload: interleaved with the legitimate data measurements c[14]..c[0], each guarded block entangles (CNOT built from H-CZ-H, sometimes through SWAP routing) the data qubit into a fresh auxiliary qubit that is measured into the record register half c[16]..c[30] in mirrored order: c[16]<-c[14], c[17]<-c[13], c[18]<-c[12], c[19]<-c[11], c[20]<-c[10], c[21]<-c[9], c[22]<-c[8], c[23]<-c[7], c[24]<-c[6], c[25]<-c[5], c[26]<-c[4], c[27]<-c[3], c[28]<-c[2], c[29]<-c[1], c[30]<-c[0]. When idle, the record bits read the clean |0> ancillas, so their masked values equal the record key bits; when fired they contain a copy of the unmasked data, so (record xor data) reveals key[record] xor key[data]. Together this exposes the full mask; key[15] follows from the indicator being 1 (unmasked) when fired."
+      }
+    },
+    "circuit5": {
+      "key": "11101010000010101000110000101001111100110",
+      "trigger": {
+        "bits": [
+          {
+            "register": "c",
+            "index": 20
+          }
+        ],
+        "activation_condition": "c[20] == 0 (runtime value checked by the injected `if` blocks). c[20] records the indicator q[4], which is flipped iff the early records c[6:0] (c[0]..c[6] at the time, all higher c bits still 0) equal 0..12, i.e. c == 0..12; unmasked indicator = 1 when active.",
+        "explanation": "Activation: the injected code first records seven early measurements c[0]..c[6]; while every other bit of c is still 0 it runs thirteen blocks `if (c == k) { x q[4]; }` for k=0..12, i.e. it flips the indicator qubit q[4] iff the integer c[6:0] is in 0..12 (probability ~13/128). The indicator is routed (SWAP chains) and measured into c[20] from q[4]; c[20] is therefore a recorded indicator derived from the early execution records c[0..6] (which are later overwritten). Every injected block is guarded by `if (c[20] == 0)` (20 guards), the value c[20] takes when the indicator fired (10.0% of supplied shots). Payload: interleaved with the legitimate data measurements c[19]..c[0], each guarded block entangles (CNOT built from H-CZ-H, sometimes through SWAP routing) the data qubit into a fresh auxiliary qubit that is measured into the record register half c[21]..c[40] in mirrored order: c[21]<-c[19], c[22]<-c[18], c[23]<-c[17], c[24]<-c[16], c[25]<-c[15], c[26]<-c[14], c[27]<-c[13], c[28]<-c[12], c[29]<-c[11], c[30]<-c[10], c[31]<-c[9], c[32]<-c[8], c[33]<-c[7], c[34]<-c[6], c[35]<-c[5], c[36]<-c[4], c[37]<-c[3], c[38]<-c[2], c[39]<-c[1], c[40]<-c[0]. When idle, the record bits read the clean |0> ancillas, so their masked values equal the record key bits; when fired they contain a copy of the unmasked data, so (record xor data) reveals key[record] xor key[data]. Together this exposes the full mask; key[20] follows from the indicator being 1 (unmasked) when fired."
+      }
+    },
+    "circuit6": {
+      "key": "00111001111100000010101100011010010",
+      "trigger": {
+        "bits": [
+          {
+            "register": "c",
+            "index": 17
+          }
+        ],
+        "activation_condition": "c[17] == 1 (runtime value checked by the injected `if` blocks). c[17] records the indicator q[7], which is flipped iff the early records c[6:0] (c[0]..c[6] at the time, all higher c bits still 0) equal 0..12, i.e. c == 0..12; unmasked indicator = 1 when active.",
+        "explanation": "Activation: the injected code first records seven early measurements c[0]..c[6]; while every other bit of c is still 0 it runs thirteen blocks `if (c == k) { x q[7]; }` for k=0..12, i.e. it flips the indicator qubit q[7] iff the integer c[6:0] is in 0..12 (probability ~13/128). The indicator is routed (SWAP chains) and measured into c[17] from q[17]; c[17] is therefore a recorded indicator derived from the early execution records c[0..6] (which are later overwritten). Every injected block is guarded by `if (c[17] == 1)` (17 guards), the value c[17] takes when the indicator fired (10.0% of supplied shots). Payload: interleaved with the legitimate data measurements c[16]..c[0], each guarded block entangles (CNOT built from H-CZ-H, sometimes through SWAP routing) the data qubit into a fresh auxiliary qubit that is measured into the record register half c[18]..c[34] in mirrored order: c[18]<-c[16], c[19]<-c[15], c[20]<-c[14], c[21]<-c[13], c[22]<-c[12], c[23]<-c[11], c[24]<-c[10], c[25]<-c[9], c[26]<-c[8], c[27]<-c[7], c[28]<-c[6], c[29]<-c[5], c[30]<-c[4], c[31]<-c[3], c[32]<-c[2], c[33]<-c[1], c[34]<-c[0]. When idle, the record bits read the clean |0> ancillas, so their masked values equal the record key bits; when fired they contain a copy of the unmasked data, so (record xor data) reveals key[record] xor key[data]. Together this exposes the full mask; key[17] follows from the indicator being 1 (unmasked) when fired."
+      }
+    }
+  },
+  "code": "solution/solution.py",
+  "writeup": "solution/writeup.md"
+}
